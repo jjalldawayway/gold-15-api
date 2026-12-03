@@ -1,6 +1,6 @@
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const headers = {
       "Access-Control-Allow-Origin":
         "https://jjalldawayway.github.io",
