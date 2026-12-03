@@ -23,7 +23,32 @@ export default {
     }
 
     try {
-      const response = await fetch(
+  
+if (new URL(request.url).pathname === "/gold") {
+  if (!env.PYTH_API_KEY) {
+    return new Response(
+      JSON.stringify({error: "Missing Pyth API key"}),
+      {status: 500, headers}
+    );
+  }
+
+  const timestamp = (Math.floor(Date.now() / 1000) - 2) * 1000000;
+
+  const pyth = await fetch(
+    "https://pyth.dourolabs.app/v1/fixed_rate@1000ms/price?ids=3153&timestamp=" + timestamp,
+    {
+      headers: {
+        Authorization: "Bearer " + env.PYTH_API_KEY
+      }
+    }
+  );
+
+  return new Response(await pyth.text(), {
+    status: pyth.status,
+    headers
+  });
+}
+    const response = await fetch(
         "https://external-api.kalshi.com/trade-api/v2/markets?series_ticker=KXGOLD15M&status=open&limit=100"
       );
 
